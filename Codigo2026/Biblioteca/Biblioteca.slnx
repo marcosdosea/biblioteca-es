@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="BibliotecaWeb/BibliotecaWeb.csproj" />
+  <Project Path="BibliotecaWebTest/BibliotecaWebTest.csproj" Id="65402471-c42b-4bfe-ac8b-346729d0a5ab" />
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Service/Service.csproj" Id="ddeefa14-501b-401f-9a5d-41a612a2a2fc" />
+  <Project Path="ServiceTest/ServiceTest.csproj" Id="e27b5c41-3741-4906-a5fe-29295b44e74f" />
+  <Project Path="Util/Util.csproj" Id="ce810ef3-2488-46f6-8055-8c56b1c74c3b" />
+</Solution>
