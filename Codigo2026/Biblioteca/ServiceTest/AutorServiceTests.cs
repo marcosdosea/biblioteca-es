@@ -7,8 +7,8 @@ namespace Service.Tests;
 [TestClass]
 public class AutorServiceTests
 {
-    private BibliotecaContext contexto = null!;
-    private IAutorService servicoAutor = null!;
+    private BibliotecaContext context = null!;
+    private IAutorService serviceAutor = null!;
 
     [TestInitialize]
     public void Inicializar()
@@ -19,9 +19,9 @@ public class AutorServiceTests
             .UseInMemoryDatabase(nomeBanco)
             .Options;
 
-        contexto = new BibliotecaContext(opcoes);
+        context = new BibliotecaContext(opcoes);
 
-        contexto.Autors.AddRange(
+        context.Autors.AddRange(
             new Autor
             {
                 Id = 1,
@@ -41,15 +41,15 @@ public class AutorServiceTests
                 DataNascimento = new DateTime(1900, 11, 20)
             });
 
-        contexto.SaveChanges();
+        context.SaveChanges();
 
-        servicoAutor = new AutorService(contexto);
+        serviceAutor = new AutorService(context);
     }
 
     [TestCleanup]
     public void Finalizar()
     {
-        contexto.Dispose();
+        context.Dispose();
     }
 
     [TestMethod]
@@ -64,7 +64,7 @@ public class AutorServiceTests
         };
 
         // Act
-        var idRetornado = servicoAutor.Create(autor);
+        var idRetornado = serviceAutor.Create(autor);
 
         // Assert
         Assert.AreEqual(4u, idRetornado);
@@ -82,10 +82,10 @@ public class AutorServiceTests
         };
 
         // Act
-        servicoAutor.Create(autorEsperado);
+        serviceAutor.Create(autorEsperado);
 
         // Assert
-        var autorCriado = servicoAutor.Get(4);
+        var autorCriado = serviceAutor.Get(4);
 
         Assert.IsNotNull(autorCriado);
         Assert.AreEqual(autorEsperado.Id, autorCriado.Id);
@@ -99,11 +99,11 @@ public class AutorServiceTests
     public void Delete_QuandoAutorExiste_DeveRemoverAutor()
     {
         // Act
-        servicoAutor.Delete(2);
+        serviceAutor.Delete(2);
 
         // Assert
-        var autorExcluido = servicoAutor.Get(2);
-        var autoresRestantes = servicoAutor.GetAll().ToList();
+        var autorExcluido = serviceAutor.Get(2);
+        var autoresRestantes = serviceAutor.GetAll().ToList();
 
         Assert.IsNull(autorExcluido);
         Assert.HasCount(2, autoresRestantes);
@@ -114,13 +114,13 @@ public class AutorServiceTests
     public void Delete_QuandoAutorNaoExiste_NaoDeveAlterarOsDados()
     {
         // Arrange
-        var autoresIniciais = servicoAutor.GetAll().ToList();
+        var autoresIniciais = serviceAutor.GetAll().ToList();
 
         // Act
-        servicoAutor.Delete(999);
+        serviceAutor.Delete(999);
 
         // Assert
-        var autoresFinais = servicoAutor.GetAll().ToList();
+        var autoresFinais = serviceAutor.GetAll().ToList();
 
         Assert.HasCount(autoresIniciais.Count, autoresFinais);
         CollectionAssert.AreEquivalent(
@@ -132,7 +132,7 @@ public class AutorServiceTests
     public void Edit_QuandoAutorExiste_DeveAtualizarSeusDados()
     {
         // Arrange
-        var autor = servicoAutor.Get(3);
+        var autor = serviceAutor.Get(3);
 
         Assert.IsNotNull(autor);
 
@@ -140,10 +140,10 @@ public class AutorServiceTests
         autor.DataNascimento = new DateTime(1950, 11, 21);
 
         // Act
-        servicoAutor.Edit(autor);
+        serviceAutor.Edit(autor);
 
         // Assert
-        var autorAtualizado = servicoAutor.Get(3);
+        var autorAtualizado = serviceAutor.Get(3);
 
         Assert.IsNotNull(autorAtualizado);
         Assert.AreEqual("Paulo Coelho", autorAtualizado.Nome);
@@ -156,7 +156,7 @@ public class AutorServiceTests
     public void Get_QuandoIdExiste_DeveRetornarAutorCorrespondente()
     {
         // Act
-        var autor = servicoAutor.Get(1);
+        var autor = serviceAutor.Get(1);
 
         // Assert
         Assert.IsNotNull(autor);
@@ -171,7 +171,7 @@ public class AutorServiceTests
     public void Get_QuandoIdNaoExiste_DeveRetornarNulo()
     {
         // Act
-        var autor = servicoAutor.Get(999);
+        var autor = serviceAutor.Get(999);
 
         // Assert
         Assert.IsNull(autor);
@@ -181,7 +181,7 @@ public class AutorServiceTests
     public void GetAll_QuandoExistemAutores_DeveRetornarTodosOsAutores()
     {
         // Act
-        var autores = servicoAutor.GetAll().ToList();
+        var autores = serviceAutor.GetAll().ToList();
 
         // Assert
         Assert.IsNotNull(autores);
@@ -196,11 +196,11 @@ public class AutorServiceTests
     public void GetAll_QuandoNaoHaAutores_DeveRetornarColecaoVazia()
     {
         // Arrange
-        contexto.Autors.RemoveRange(contexto.Autors);
-        contexto.SaveChanges();
+        context.Autors.RemoveRange(context.Autors);
+        context.SaveChanges();
 
         // Act
-        var autores = servicoAutor.GetAll().ToList();
+        var autores = serviceAutor.GetAll().ToList();
 
         // Assert
         Assert.IsNotNull(autores);
@@ -211,7 +211,7 @@ public class AutorServiceTests
     public void GetByNome_QuandoExisteCorrespondencia_DeveRetornarAutoresCorrespondentes()
     {
         // Act
-        var autores = servicoAutor.GetByNome("Machado").ToList();
+        var autores = serviceAutor.GetByNome("Machado").ToList();
 
         // Assert
         Assert.HasCount(1, autores);
@@ -222,17 +222,17 @@ public class AutorServiceTests
     public void GetByNome_QuandoNomeCorrespondeAoInicio_DeveRetornarTodosOsAutoresCorrespondentes()
     {
         // Arrange
-        contexto.Autors.Add(new Autor
+        context.Autors.Add(new Autor
         {
             Id = 4,
             Nome = "Machado de Almeida",
             DataNascimento = new DateTime(1980, 1, 1)
         });
 
-        contexto.SaveChanges();
+        context.SaveChanges();
 
         // Act
-        var autores = servicoAutor.GetByNome("Machado").ToList();
+        var autores = serviceAutor.GetByNome("Machado").ToList();
 
         // Assert
         Assert.HasCount(2, autores);
@@ -244,7 +244,7 @@ public class AutorServiceTests
     public void GetByNome_QuandoNaoExisteCorrespondencia_DeveRetornarColecaoVazia()
     {
         // Act
-        var autores = servicoAutor.GetByNome("José").ToList();
+        var autores = serviceAutor.GetByNome("José").ToList();
 
         // Assert
         Assert.IsNotNull(autores);
@@ -255,7 +255,7 @@ public class AutorServiceTests
     public void GetByNome_QuandoNomeEstaVazio_DeveRetornarTodosOsAutores()
     {
         // Act
-        var autores = servicoAutor.GetByNome(string.Empty).ToList();
+        var autores = serviceAutor.GetByNome(string.Empty).ToList();
 
         // Assert
         Assert.HasCount(3, autores);

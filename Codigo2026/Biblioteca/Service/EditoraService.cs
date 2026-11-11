@@ -1,4 +1,5 @@
 ﻿using Core;
+using Core.DTO;
 using Core.Service;
 using Microsoft.EntityFrameworkCore;
 
@@ -73,6 +74,36 @@ namespace Service
             return context.Editoras
                                .Where(editora => editora.Nome.Contains(nome))
                                .AsNoTracking();
+        }
+
+
+        public IEnumerable<Editora> GetContainsEditoradeSPeRJ()
+        {
+            var query = from editora in context.Editoras
+                        where editora.Nome.Contains("Editora")
+                        && (editora.Estado.Equals("SP") || 
+                        editora.Estado.Equals("RJ"))
+                        select editora;
+            return query.AsNoTracking();
+
+
+            //return context.Editoras
+            //                   .Where(editora => editora.Nome.Contains("Editora")
+            //                   && (editora.Estado.Equals("SP") || editora.Estado.Equals("RJ")))
+            //                   .AsNoTracking();
+        }
+
+
+
+        public IEnumerable<EditoraDTO> GetEditoras()
+        {
+            var query = from editora in context.Editoras
+                        select new EditoraDTO
+                        {
+                            Nome = editora.Nome,
+                            Cep = editora.Cep
+                        };
+            return query.AsNoTracking();
         }
     }
 }

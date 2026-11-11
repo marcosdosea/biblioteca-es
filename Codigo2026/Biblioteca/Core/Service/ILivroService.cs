@@ -9,7 +9,7 @@ namespace Core.Service
         uint Create(Livro livro);
         void Edit(Livro livro);
         void Delete(uint id);
-        Livro Get(uint id);
+        Livro? Get(uint id);
         IEnumerable<Livro> GetAll();
         IEnumerable<Livro> GetByNome(string nome);
         IEnumerable<Livro> GetByAutor(uint autorId);

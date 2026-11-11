@@ -66,12 +66,41 @@ namespace Service
         /// <returns>uma coleção de autores</returns>
         public IEnumerable<Autor> GetAll()
         {
-            return context.Autors.AsNoTracking();
+            // usando linq
+            var query = from autor in context.Autors
+                        select autor;
+            return query.AsNoTracking();
+            
+            //usando query builder methods
+            //return context.Autors.AsNoTracking();
         }
 
         public IEnumerable<Autor> GetByNome(string nome)
         {
-            return context.Autors.Where(a => a.Nome.StartsWith(nome)).AsNoTracking();
+            var query = from autor in context.Autors
+                        where autor.Nome.StartsWith(nome)
+                        select autor;   
+            return query.AsNoTracking();
+
+            //return context.Autors.Where(a => a.Nome.StartsWith(nome)).AsNoTracking();
+        }
+
+        public IEnumerable<Autor> GetTopAutores(int top)
+        {
+            var query = from autor in context.Autors
+                        select autor;
+            return query.Take(top).AsNoTracking();
+
+            //return context.Autors.Take(top).AsNoTracking();
+        }
+
+        public int Count()
+        {
+            var query = from autor in context.Autors
+                        select autor;
+            return query.Count();
+
+            //return context.Autors.Count();
         }
     }
 }

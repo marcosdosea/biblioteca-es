@@ -7,8 +7,8 @@ namespace Service.Tests;
 [TestClass]
 public class EditoraServiceTests
 {
-    private BibliotecaContext contexto = null!;
-    private IEditoraService servicoEditora = null!;
+    private BibliotecaContext context = null!;
+    private IEditoraService serviceEditora = null!;
 
     [TestInitialize]
     public void Inicializar()
@@ -19,9 +19,9 @@ public class EditoraServiceTests
             .UseInMemoryDatabase(nomeBanco)
             .Options;
 
-        contexto = new BibliotecaContext(opcoes);
+        context = new BibliotecaContext(opcoes);
 
-        contexto.Editoras.AddRange(
+        context.Editoras.AddRange(
             new Editora
             {
                 Id = 1,
@@ -56,15 +56,15 @@ public class EditoraServiceTests
                 Estado = "MG"
             });
 
-        contexto.SaveChanges();
+        context.SaveChanges();
 
-        servicoEditora = new EditoraService(contexto);
+        serviceEditora = new EditoraService(context);
     }
 
     [TestCleanup]
     public void Finalizar()
     {
-        contexto.Dispose();
+        context.Dispose();
     }
 
     [TestMethod]
@@ -74,7 +74,7 @@ public class EditoraServiceTests
         var editora = CriarNovaEditora();
 
         // Act
-        var idRetornado = servicoEditora.Create(editora);
+        var idRetornado = serviceEditora.Create(editora);
 
         // Assert
         Assert.AreEqual(4u, idRetornado);
@@ -87,10 +87,10 @@ public class EditoraServiceTests
         var editoraEsperada = CriarNovaEditora();
 
         // Act
-        servicoEditora.Create(editoraEsperada);
+        serviceEditora.Create(editoraEsperada);
 
         // Assert
-        var editoraCriada = servicoEditora.Get(editoraEsperada.Id);
+        var editoraCriada = serviceEditora.Get(editoraEsperada.Id);
 
         Assert.IsNotNull(editoraCriada);
         Assert.AreEqual(editoraEsperada.Id, editoraCriada.Id);
@@ -107,11 +107,11 @@ public class EditoraServiceTests
     public void Delete_QuandoEditoraExiste_DeveRemoverEditora()
     {
         // Act
-        servicoEditora.Delete(2);
+        serviceEditora.Delete(2);
 
         // Assert
-        var editoraExcluida = servicoEditora.Get(2);
-        var editorasRestantes = servicoEditora.GetAll().ToList();
+        var editoraExcluida = serviceEditora.Get(2);
+        var editorasRestantes = serviceEditora.GetAll().ToList();
 
         Assert.IsNull(editoraExcluida);
         Assert.HasCount(2, editorasRestantes);
@@ -122,13 +122,13 @@ public class EditoraServiceTests
     public void Delete_QuandoEditoraNaoExiste_NaoDeveAlterarOsDados()
     {
         // Arrange
-        var editorasIniciais = servicoEditora.GetAll().ToList();
+        var editorasIniciais = serviceEditora.GetAll().ToList();
 
         // Act
-        servicoEditora.Delete(999);
+        serviceEditora.Delete(999);
 
         // Assert
-        var editorasFinais = servicoEditora.GetAll().ToList();
+        var editorasFinais = serviceEditora.GetAll().ToList();
 
         Assert.HasCount(editorasIniciais.Count, editorasFinais);
 
@@ -141,7 +141,7 @@ public class EditoraServiceTests
     public void Edit_QuandoEditoraExiste_DeveAtualizarSeusDados()
     {
         // Arrange
-        var editora = servicoEditora.Get(3);
+        var editora = serviceEditora.Get(3);
 
         Assert.IsNotNull(editora);
 
@@ -154,10 +154,10 @@ public class EditoraServiceTests
         editora.Estado = "MG";
 
         // Act
-        servicoEditora.Edit(editora);
+        serviceEditora.Edit(editora);
 
         // Assert
-        var editoraAtualizada = servicoEditora.Get(3);
+        var editoraAtualizada = serviceEditora.Get(3);
 
         Assert.IsNotNull(editoraAtualizada);
         Assert.AreEqual("Editora Atualizada", editoraAtualizada.Nome);
@@ -173,7 +173,7 @@ public class EditoraServiceTests
     public void Get_QuandoIdExiste_DeveRetornarEditoraCorrespondente()
     {
         // Act
-        var editora = servicoEditora.Get(1);
+        var editora = serviceEditora.Get(1);
 
         // Assert
         Assert.IsNotNull(editora);
@@ -189,7 +189,7 @@ public class EditoraServiceTests
     public void Get_QuandoIdNaoExiste_DeveRetornarNulo()
     {
         // Act
-        var editora = servicoEditora.Get(999);
+        var editora = serviceEditora.Get(999);
 
         // Assert
         Assert.IsNull(editora);
@@ -199,7 +199,7 @@ public class EditoraServiceTests
     public void GetAll_QuandoExistemEditoras_DeveRetornarTodasAsEditoras()
     {
         // Act
-        var editoras = servicoEditora.GetAll().ToList();
+        var editoras = serviceEditora.GetAll().ToList();
 
         // Assert
         Assert.IsNotNull(editoras);
@@ -214,11 +214,11 @@ public class EditoraServiceTests
     public void GetAll_QuandoNaoHaEditoras_DeveRetornarColecaoVazia()
     {
         // Arrange
-        contexto.Editoras.RemoveRange(contexto.Editoras);
-        contexto.SaveChanges();
+        context.Editoras.RemoveRange(context.Editoras);
+        context.SaveChanges();
 
         // Act
-        var editoras = servicoEditora.GetAll().ToList();
+        var editoras = serviceEditora.GetAll().ToList();
 
         // Assert
         Assert.IsNotNull(editoras);
@@ -229,7 +229,7 @@ public class EditoraServiceTests
     public void GetByNome_QuandoExisteCorrespondencia_DeveRetornarEditorasCorrespondentes()
     {
         // Act
-        var editoras = servicoEditora.GetByNome("Companhia").ToList();
+        var editoras = serviceEditora.GetByNome("Companhia").ToList();
 
         // Assert
         Assert.HasCount(1, editoras);
@@ -240,7 +240,7 @@ public class EditoraServiceTests
     public void GetByNome_QuandoNomeCorrespondeAoInicio_DeveRetornarTodasAsEditorasCorrespondentes()
     {
         // Arrange
-        contexto.Editoras.Add(new Editora
+        context.Editoras.Add(new Editora
         {
             Id = 4,
             Nome = "Companhia Editorial",
@@ -252,10 +252,10 @@ public class EditoraServiceTests
             Estado = "SP"
         });
 
-        contexto.SaveChanges();
+        context.SaveChanges();
 
         // Act
-        var editoras = servicoEditora.GetByNome("Companhia").ToList();
+        var editoras = serviceEditora.GetByNome("Companhia").ToList();
 
         // Assert
         Assert.HasCount(2, editoras);
@@ -267,7 +267,7 @@ public class EditoraServiceTests
     public void GetByNome_QuandoNaoExisteCorrespondencia_DeveRetornarColecaoVazia()
     {
         // Act
-        var editoras = servicoEditora.GetByNome("Editora Inexistente").ToList();
+        var editoras = serviceEditora.GetByNome("Editora Inexistente").ToList();
 
         // Assert
         Assert.IsNotNull(editoras);
@@ -278,7 +278,7 @@ public class EditoraServiceTests
     public void GetByNome_QuandoNomeEstaVazio_DeveRetornarTodasAsEditoras()
     {
         // Act
-        var editoras = servicoEditora.GetByNome(string.Empty).ToList();
+        var editoras = serviceEditora.GetByNome(string.Empty).ToList();
 
         // Assert
         Assert.HasCount(3, editoras);
