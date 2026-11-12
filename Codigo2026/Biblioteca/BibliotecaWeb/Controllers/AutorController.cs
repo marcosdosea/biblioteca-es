@@ -1,5 +1,6 @@
 ﻿using BibliotecaWeb.Mapper;
 using BibliotecaWeb.Models;
+using Core.Datatables;
 using Core.Service;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -21,6 +22,13 @@ namespace BibliotecaWeb.Controllers
             var autores = autorService.GetAll();
             var autoresViewModel = AutorMapper.ToViewModel(autores);
             return View(autoresViewModel);
+        }
+        
+        [HttpPost]
+        public IActionResult GetDataPage(DatatableRequest request)
+        {
+            var response = autorService.GetDataPage(request);
+            return Json(response);
         }
 
         // GET: AutorController/Details/5

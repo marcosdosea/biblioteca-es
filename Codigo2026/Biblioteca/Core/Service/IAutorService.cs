@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Core.Datatables;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -12,6 +13,7 @@ namespace Core.Service
         Autor? Get(uint id);
         IEnumerable<Autor> GetAll();
         IEnumerable<Autor> GetByNome(string nome);
+        DatatableResponse<Autor> GetDataPage(DatatableRequest request);
 
     }
 }

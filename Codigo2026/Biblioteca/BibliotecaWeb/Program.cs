@@ -1,3 +1,4 @@
+using BibliotecaWeb.Filter;
 using Core;
 using Core.Service;
 using Microsoft.EntityFrameworkCore;
@@ -12,15 +13,19 @@ namespace BibliotecaWeb
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add<CustomExceptionFilter>();
+            });
 
             builder.Services.AddDbContext<BibliotecaContext>(options =>
                 options.UseMySQL(builder.Configuration.GetConnectionString("BibliotecaDatabase") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível. Favor entrar em contato com o Administrador.")));
 
             builder.Services.AddTransient<IAutorService, AutorService>();
             builder.Services.AddTransient<IEditoraService, EditoraService>();
+            builder.Services.AddTransient<ILivroService, LivroService>();
 
-            
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

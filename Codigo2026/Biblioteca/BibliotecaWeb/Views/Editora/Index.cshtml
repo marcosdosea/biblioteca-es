@@ -1,4 +1,5 @@
 @model IEnumerable<BibliotecaWeb.Models.EditoraViewModel>
+<link href="~/lib/datatables.net/datatables.min.css" rel="stylesheet" />
 
 @{
     ViewData["Title"] = "Index";
@@ -9,7 +10,7 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-<table class="table">
+<table id="editoraTable" class="table">
     <thead>
         <tr>
             <th>
@@ -70,3 +71,16 @@
         }
     </tbody>
 </table>
+
+@section Scripts {
+    <script src="~/lib/datatables.net/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#editoraTable').DataTable({
+                language: {
+                    url: 'lib/datatables.net/pt-BR.json'
+                }
+            });
+        });
+    </script>
+}
