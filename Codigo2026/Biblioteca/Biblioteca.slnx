@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BibliotecaAPI/BibliotecaAPI.csproj" Id="f3c32b78-68c5-4022-b778-d57eb40de70f" />
   <Project Path="BibliotecaWeb/BibliotecaWeb.csproj" />
   <Project Path="BibliotecaWebTest/BibliotecaWebTest.csproj" Id="65402471-c42b-4bfe-ac8b-346729d0a5ab" />
   <Project Path="Core/Core.csproj" />

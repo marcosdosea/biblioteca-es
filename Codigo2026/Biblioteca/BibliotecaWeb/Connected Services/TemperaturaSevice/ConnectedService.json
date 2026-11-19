@@ -1,0 +1,39 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "https://www.w3schools.com/xml/tempconvert.asmx"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, TemperaturaSevice"
+    ],
+    "references": [
+      "BouncyCastle.Cryptography, {BouncyCastle.Cryptography, 2.6.2}",
+      "C:\\Users\\marco\\Desktop\\biblioteca-es\\Codigo2026\\Biblioteca\\BibliotecaWeb\\bin\\Debug\\net10.0\\Core.dll",
+      "C:\\Users\\marco\\Desktop\\biblioteca-es\\Codigo2026\\Biblioteca\\BibliotecaWeb\\bin\\Debug\\net10.0\\Service.dll",
+      "Google.Protobuf, {Google.Protobuf, 3.35.0}",
+      "K4os.Compression.LZ4, {K4os.Compression.LZ4, 1.3.8}",
+      "K4os.Compression.LZ4.Streams, {K4os.Compression.LZ4.Streams, 1.3.8}",
+      "K4os.Hash.xxHash, {K4os.Hash.xxHash, 1.0.8}",
+      "Mapster, {Mapster, 10.0.13}",
+      "Mapster.Core, {Mapster.Core, 10.0.13}",
+      "Microsoft.AspNetCore.Identity.UI, {Microsoft.AspNetCore.Identity.UI, 10.0.9}",
+      "Microsoft.EntityFrameworkCore, {Microsoft.EntityFrameworkCore, 10.0.9}",
+      "Microsoft.EntityFrameworkCore.Abstractions, {Microsoft.EntityFrameworkCore.Abstractions, 10.0.9}",
+      "Microsoft.EntityFrameworkCore.Relational, {Microsoft.EntityFrameworkCore.Relational, 10.0.9}",
+      "Microsoft.Extensions.FileProviders.Embedded, {Microsoft.Extensions.FileProviders.Embedded, 10.0.9}",
+      "MySql.Data, {MySql.Data, 26.7.0}",
+      "MySql.EntityFrameworkCore, {MySql.EntityFrameworkCore, 10.0.9}",
+      "System.Configuration.ConfigurationManager, {System.Configuration.ConfigurationManager, 10.0.8}",
+      "System.Security.Cryptography.ProtectedData, {System.Security.Cryptography.ProtectedData, 10.0.8}",
+      "System.Security.Permissions, {System.Security.Permissions, 10.0.8}",
+      "System.Windows.Extensions, {System.Windows.Extensions, 10.0.8}",
+      "ZstdSharp, {ZstdSharp.Port, 0.8.8}"
+    ],
+    "targetFramework": "net10.0",
+    "typeReuseMode": "All"
+  }
+}

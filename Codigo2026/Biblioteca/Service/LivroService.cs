@@ -72,6 +72,14 @@ namespace Service
             return context.Livros.AsNoTracking();
         }
 
+        public int GetNumeroItensAcervo(uint idLivro)
+        {
+           var query = from livro in context.Livros
+                       where livro.Id == idLivro
+                       select livro.Itemacervos.Count();
+            return query.FirstOrDefault();
+        }
+
         public IEnumerable<Livro> GetByAutor(uint autorId)
         {
             throw new NotImplementedException();
