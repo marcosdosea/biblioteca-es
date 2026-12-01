@@ -8,8 +8,9 @@
 
   <ItemGroup>
     <PackageReference Include="Mapster" Version="10.0.14" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
-    <PackageReference Include="Scalar.AspNetCore" Version="3.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.0" />
   </ItemGroup>
 
   <ItemGroup>

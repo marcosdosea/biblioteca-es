@@ -7,7 +7,7 @@ namespace BibliotecaAPI.Models
         [Key]
         [Required(ErrorMessage = "O campo Id é obrigatório.")]
         public uint Id { get; set; }
-        
+
         [Required(ErrorMessage = "O campo Nome é obrigatório.")]
         [StringLength(50, ErrorMessage = "O campo Nome deve ter no máximo 50 caracteres.")]
         public string Nome { get; set; } = null!;
@@ -17,7 +17,7 @@ namespace BibliotecaAPI.Models
 
         [StringLength(50, ErrorMessage = "O campo Bairro deve ter no máximo 50 caracteres.")]
         public string? Bairro { get; set; }
-        
+
         [StringLength(50, ErrorMessage = "O campo Número deve ter no máximo 50 caracteres.")]
         public string? Numero { get; set; }
 
