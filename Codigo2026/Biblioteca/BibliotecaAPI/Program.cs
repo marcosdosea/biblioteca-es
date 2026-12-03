@@ -1,6 +1,7 @@
 
 using Core;
 using Core.Service;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Service;
@@ -22,6 +23,7 @@ namespace BibliotecaAPI
             builder.Services.AddTransient<IEditoraService, EditoraService>();
             builder.Services.AddTransient<ILivroService, LivroService>();
 
+            
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();

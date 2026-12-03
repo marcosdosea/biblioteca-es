@@ -1,9 +1,11 @@
 using BibliotecaWeb.Areas.Identity.Data;
 using BibliotecaWeb.Filter;
+using BibliotecaWeb.Helpers;
 using Core;
 using Core.Service;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using Service;
 
@@ -25,7 +27,7 @@ namespace BibliotecaWeb
             builder.Services.AddTransient<IAutorService, AutorService>();
             builder.Services.AddTransient<IEditoraService, EditoraService>();
             builder.Services.AddTransient<ILivroService, LivroService>();
-
+            builder.Services.AddTransient<IEmailSender, EmailSender>();
 
             builder.Services.AddDbContext<BibliotecaContext>(options =>
                 options.UseMySQL(builder.Configuration.GetConnectionString("BibliotecaDatabase") ?? throw new InvalidOperationException("Conexão com o banco de dados não foi possível. Favor entrar em contato com o Administrador.")));
